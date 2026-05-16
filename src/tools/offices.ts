@@ -91,18 +91,10 @@ export function registerOfficesTools(server: McpServer) {
       officeId: z.number().describe("The office ID to delete"),
     },
     deleteOp,
-    async ({ officeId }, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: `/v2/public/office/${officeId}`,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 
@@ -163,18 +155,10 @@ export function registerOfficesTools(server: McpServer) {
       userId: z.number().describe("The user ID to remove from the office"),
     },
     deleteOp,
-    async ({ officeId, userId }, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: `/v2/public/office/${officeId}/user/${userId}`,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 

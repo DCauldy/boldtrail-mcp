@@ -144,19 +144,10 @@ export function registerSuperAccountTools(server: McpServer) {
       contactIds: z.array(z.number()).describe("Array of contact IDs to delete"),
     },
     deleteOp,
-    async (params, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: "/v2/public/superaccount/contacts/delete",
-          body: params,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 

@@ -100,18 +100,10 @@ export function registerSearchAlertsTools(server: McpServer) {
       searchAlertNumber: z.number().describe("The search alert number to delete"),
     },
     deleteOp,
-    async ({ contactId, searchAlertNumber }, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: `/v2/public/contact/${contactId}/searchalert/${searchAlertNumber}`,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 

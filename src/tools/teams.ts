@@ -80,18 +80,10 @@ export function registerTeamsTools(server: McpServer) {
       teamId: z.number().describe("The team ID to delete"),
     },
     deleteOp,
-    async ({ teamId }, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: `/v2/public/team/${teamId}`,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 
@@ -127,18 +119,10 @@ export function registerTeamsTools(server: McpServer) {
       userId: z.number().describe("The user ID to remove from the team"),
     },
     deleteOp,
-    async ({ teamId, userId }, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: `/v2/public/team/${teamId}/user/${userId}`,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 

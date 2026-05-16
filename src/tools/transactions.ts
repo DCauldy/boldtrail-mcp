@@ -97,18 +97,10 @@ export function registerTransactionsTools(server: McpServer) {
       transactionId: z.number().describe("The transaction ID to delete"),
     },
     deleteOp,
-    async ({ transactionId }, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: `/v2/public/transaction/${transactionId}`,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 
@@ -216,18 +208,10 @@ export function registerTransactionsTools(server: McpServer) {
       transactionUserId: z.number().describe("The transaction user ID to delete"),
     },
     deleteOp,
-    async ({ transactionUserId }, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: `/v2/public/transaction/user/${transactionUserId}`,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 
@@ -334,18 +318,10 @@ export function registerTransactionsTools(server: McpServer) {
       transactionContactId: z.number().describe("The transaction contact ID to delete"),
     },
     deleteOp,
-    async ({ transactionContactId }, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: `/v2/public/transaction/contact/${transactionContactId}`,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 

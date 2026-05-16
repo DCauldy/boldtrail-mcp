@@ -84,18 +84,10 @@ export function registerWebsitesTools(server: McpServer) {
       testimonialId: z.number().describe("The testimonial ID to delete"),
     },
     deleteOp,
-    async ({ testimonialId }, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: `/v2/public/testimonial/${testimonialId}`,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 

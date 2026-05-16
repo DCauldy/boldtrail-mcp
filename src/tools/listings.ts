@@ -100,18 +100,10 @@ export function registerListingsTools(server: McpServer) {
       manualListingId: z.number().describe("The manual listing ID to delete"),
     },
     deleteOp,
-    async ({ manualListingId }, extra) => {
-      try {
-        const authOpts = getBoldTrailAuthOptions(extra.authInfo);
-        const data = await boldtrailRequest({
-          method: "DELETE",
-          path: `/v2/public/manuallisting/${manualListingId}`,
-          ...authOpts,
-        });
-        return success(data);
-      } catch (e) {
-        return error(e);
-      }
+    async (_params, _extra) => {
+      return error(new Error(
+        "Delete operations are disabled on this MCP server for safety. Please delete this resource directly in BoldTrail."
+      ));
     }
   );
 
