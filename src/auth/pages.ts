@@ -92,7 +92,7 @@ export function getAuthorizePage(
     <div class="logos">
       <img src="/logo.svg" alt="AiM Marketing Academy" style="height: 44px;" />
       <span>&times;</span>
-      <img src="/product-logo.png" alt="BoldTrail" style="height: 32px;" />
+      <span style="font-size: 20px; font-weight: 700; color: #1a1a1a;">BoldTrail</span>
     </div>
     <h1>Connect BoldTrail</h1>
     <p class="subtitle">Connect your BoldTrail (kvCORE) account to get started.</p>
@@ -101,6 +101,7 @@ export function getAuthorizePage(
       <label for="apiKey">API Token</label>
       <input type="text" id="apiKey" name="apiKey" placeholder="your-jwt-bearer-token" required autocomplete="off" />
       <p class="help">Find your API token in BoldTrail under Lead Dropbox settings. Your token is encrypted and stored securely.</p>
+      <p class="help" style="margin-top: 8px;">By connecting, you acknowledge that API responses will be processed by Claude (Anthropic) within your conversations. No data is stored or used for AI training. <a href="/privacy" target="_blank">Privacy Policy</a></p>
       <input type="hidden" name="client_id" value="${safeClientId}" />
       <input type="hidden" name="redirect_uri" value="${safeRedirectUri}" />
       <input type="hidden" name="code_challenge" value="${safeCodeChallenge}" />

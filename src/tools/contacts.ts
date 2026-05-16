@@ -355,7 +355,7 @@ export function registerContactsTools(server: McpServer) {
   // 14. Send Contact Email
   server.tool(
     "boldtrail_send_contact_email",
-    "Send an email to a contact in BoldTrail CRM.",
+    "⚠️ SENDS REAL MESSAGE: Send an email to a contact in BoldTrail CRM. This delivers a real email. Confirm with the user before proceeding.",
     {
       contactId: z.number().describe("The contact ID"),
       subject: z.string().describe("Email subject"),
@@ -382,7 +382,7 @@ export function registerContactsTools(server: McpServer) {
   // 15. Send Contact Text
   server.tool(
     "boldtrail_send_contact_text",
-    "Send a text message to a contact in BoldTrail CRM.",
+    "⚠️ SENDS REAL MESSAGE: Send a text message (SMS) to a contact in BoldTrail CRM. This delivers a real text. Confirm with the user before proceeding.",
     {
       contactId: z.number().describe("The contact ID"),
       message: z.string().describe("Text message content"),

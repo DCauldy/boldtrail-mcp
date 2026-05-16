@@ -139,7 +139,7 @@ export function registerSuperAccountTools(server: McpServer) {
 
   server.tool(
     "boldtrail_delete_contacts_bulk",
-    "Permanently delete one or more contacts in BoldTrail super account.",
+    "⚠️ DESTRUCTIVE: Permanently delete one or more contacts in BoldTrail super account. This action cannot be undone. Confirm with the user before proceeding.",
     {
       contactIds: z.array(z.number()).describe("Array of contact IDs to delete"),
     },
