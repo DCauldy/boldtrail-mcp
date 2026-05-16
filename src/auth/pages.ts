@@ -92,7 +92,7 @@ export function getAuthorizePage(
     <div class="logos">
       <img src="/logo.svg" alt="AiM Marketing Academy" style="height: 44px;" />
       <span>&times;</span>
-      <img src="/product-logo.svg" alt="BoldTrail" style="height: 32px;" />
+      <img src="/product-logo.png" alt="BoldTrail" style="height: 32px;" />
     </div>
     <h1>Connect BoldTrail</h1>
     <p class="subtitle">Connect your BoldTrail (kvCORE) account to get started.</p>

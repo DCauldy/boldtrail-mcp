@@ -28,7 +28,7 @@ import { registerTransactionsTools } from "./tools/transactions.js";
 import { registerWebsitesTools } from "./tools/websites.js";
 import { registerSuperAccountTools } from "./tools/super-account.js";
 
-import { AIM_FAVICON_BUF, AIM_LOGO_SVG, BOLDTRAIL_LOGO_SVG } from "./branding.js";
+import { AIM_FAVICON_BUF, AIM_LOGO_SVG, BOLDTRAIL_LOGO_BUF } from "./branding.js";
 
 /**
  * Creates a fresh McpServer instance with all tools registered.
@@ -125,10 +125,10 @@ app.get("/logo.svg", (_req, res) => {
   res.setHeader("Cache-Control", "public, max-age=86400");
   res.send(AIM_LOGO_SVG);
 });
-app.get("/product-logo.svg", (_req, res) => {
-  res.setHeader("Content-Type", "image/svg+xml");
+app.get("/product-logo.png", (_req, res) => {
+  res.setHeader("Content-Type", "image/png");
   res.setHeader("Cache-Control", "public, max-age=86400");
-  res.send(BOLDTRAIL_LOGO_SVG);
+  res.send(BOLDTRAIL_LOGO_BUF);
 });
 
 // OAuth metadata with logo_uri (registered before mcpAuthRouter so it takes priority)
@@ -310,7 +310,7 @@ app.get("/", (_req, res) => {
     <div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 24px;">
       <img src="/logo.svg" alt="AiM Marketing Academy" style="height: 44px;" />
       <span style="font-size: 22px; color: #bbb; font-weight: 300;">&times;</span>
-      <img src="/product-logo.svg" alt="BoldTrail" style="height: 32px;" />
+      <img src="/product-logo.png" alt="BoldTrail" style="height: 32px;" />
     </div>
     <span class="status">Online</span>
     <h1>BoldTrail MCP Server</h1>
